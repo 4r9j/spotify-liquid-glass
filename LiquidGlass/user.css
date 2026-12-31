@@ -1,0 +1,88 @@
+/* Liquid Glass - dark theme for Spicetify */
+:root {
+  --lg-font: "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --lg-radius: 22px;
+  --lg-ease: cubic-bezier(.32, .72, 0, 1);
+  --lg-panel: linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.03) 45%, rgba(255,255,255,.05));
+  --lg-float: linear-gradient(160deg, rgba(62,62,74,.62), rgba(26,26,34,.68));
+  --lg-fill: rgba(255,255,255,.08);
+  --lg-fill-hover: rgba(255,255,255,.15);
+  /* Bright upper edge, soft lower edge: light catching the rim of the glass */
+  --lg-rim: inset 0 1px 0 rgba(255,255,255,.24), inset 1px 0 0 rgba(255,255,255,.07),
+            inset -1px 0 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(255,255,255,.07);
+  --lg-shadow: 0 12px 36px rgba(0,0,0,.32);
+  --lg-blur: blur(32px) saturate(180%);
+}
+.encore-dark-theme, .encore-layout-themes, body { --panel-gap: 10px !important; }
+body, body * { --encore-title-font-stack: var(--lg-font); --encore-body-font-stack: var(--lg-font); --encore-variable-font-stack: var(--lg-font); }
+body { background: #08080c !important; font-family: var(--lg-font); }
+
+/* Ambient backdrop, coloured by the current cover (see theme.js) */
+#lg-ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(70% 80% at 12% 8%, #26375f, transparent), radial-gradient(70% 80% at 92% 88%, #4b2a58, transparent), #0a0a10; }
+#lg-ambient .lg-layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
+#lg-ambient .lg-layer.lg-on { opacity: 1; }
+#lg-ambient::after { content: ""; position: absolute; inset: 0; background: rgba(6,6,10,.44); }
+.Root, .Root__top-container, .Root__cinema-view { background: transparent !important; }
+
+/* Main panels */
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar > div {
+  background: var(--lg-panel) !important; border-radius: var(--lg-radius) !important; overflow: hidden; }
+.Root__nav-bar, .Root__main-view { box-shadow: var(--lg-shadow); }
+.Root__nav-bar::after, .Root__main-view::after { content: ""; position: absolute; inset: 0; z-index: 20;
+  border-radius: inherit; box-shadow: var(--lg-rim); pointer-events: none; }
+.Root__nav-bar > *, .Root__nav-bar .main-yourLibraryX-entryPoints, .main-yourLibraryX-header,
+.Root__right-sidebar aside, .main-nowPlayingView-content { background-color: transparent !important; }
+#Desktop_LeftSidebar_Id, #Desktop_PanelContainer_Id { --background-base: transparent; }
+.main-home-homeHeader, .main-home-filterChipsSection { background: transparent !important; }
+
+/* Page headers */
+.main-entityHeader-backgroundColor { opacity: .38 !important; }
+.main-actionBarBackground-background { opacity: .22 !important; }
+.main-entityHeader-container h1 { letter-spacing: -.035em; font-weight: 750; }
+.main-topBar-background { background-color: rgba(22,22,30,.94) !important; }
+
+/* Player: a floating glass capsule */
+.Root__now-playing-bar { background: transparent !important; margin: 0 !important; padding: 0 !important; }
+.Root__now-playing-bar > * { background: var(--lg-float) !important; border-radius: 28px !important;
+  box-shadow: var(--lg-rim), var(--lg-shadow); }
+.Root__now-playing-bar footer { background: transparent !important; }
+[data-testid="control-button-playpause"] { transition: transform .3s var(--lg-ease); }
+[data-testid="control-button-playpause"]:active { transform: scale(.92); }
+.playback-progressbar, .x-progressBar-progressBarBg { --progress-bar-height: 5px; }
+.x-progressBar-progressBarBg { background-color: rgba(255,255,255,.2) !important; }
+
+/* Search */
+.Root__globalNav { background: transparent !important; }
+.main-globalNav-searchInputContainer input { border-radius: 999px !important;
+  background: var(--lg-fill) !important; box-shadow: var(--lg-rim) !important; }
+.main-globalNav-searchInputContainer input:hover { background: var(--lg-fill-hover) !important; }
+.main-globalNav-searchInputContainer input:focus { box-shadow: var(--lg-rim), 0 0 0 2px rgba(255,255,255,.55) !important; }
+
+/* Shortcuts, cards, rows */
+.view-homeShortcutsGrid-shortcut { background: var(--lg-fill) !important; border-radius: 14px !important; overflow: hidden;
+  box-shadow: var(--lg-rim); transition: background .25s, transform .4s var(--lg-ease); }
+.view-homeShortcutsGrid-shortcut:hover { background: var(--lg-fill-hover) !important; transform: translateY(-1px); }
+.main-card-card { border-radius: 18px !important; transition: background .25s; }
+.main-card-card:hover { background: var(--lg-fill) !important; }
+.main-trackList-trackListRow { border-radius: 12px !important; }
+.main-trackList-trackListRow:hover { background: var(--lg-fill) !important; }
+.main-image-image:not([class*="circular"]) { border-radius: 12px; }
+
+/* Chips */
+[class*="legacy-chip__inner"], [class*="-chip--medium"] { border-radius: 999px !important; }
+[class*="legacy-chip__inner--secondary"]:not([class*="--selected"]) { background: var(--lg-fill) !important; box-shadow: var(--lg-rim); }
+
+/* Menus and dialogs: true refraction blur */
+.main-contextMenu-menu, .main-userWidget-dropDownMenu, [data-testid="context-menu"] > ul {
+  background: var(--lg-float) !important; -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+  border-radius: 18px !important; padding: 6px !important; box-shadow: var(--lg-rim), 0 20px 60px rgba(0,0,0,.5) !important; }
+.main-contextMenu-menuItemButton { border-radius: 12px !important; }
+.main-contextMenu-menuItemButton:hover { background: var(--lg-fill-hover) !important; }
+
+/* Scrollbars and accessibility */
+.os-scrollbar-handle { border-radius: 99px !important; background: rgba(255,255,255,.28) !important; }
+:focus-visible { outline-color: rgba(255,255,255,.8); }
+@media (prefers-reduced-motion: reduce) {
+  #lg-ambient .lg-layer, .view-homeShortcutsGrid-shortcut, .main-card-card, [data-testid="control-button-playpause"] { transition: none; }
+}
